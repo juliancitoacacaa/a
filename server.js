@@ -12,6 +12,7 @@ const mediaRoutes = require('./routes/media');
 const submissionsRoutes = require('./routes/submissions');
 const newsletterRoutes = require('./routes/newsletter');
 const aportesRoutes = require('./routes/aportes');
+const spaceManagementRoutes = require('./routes/spaceManagement');
 
 const app = express();
 // Set trusted proxy addresses/CIDRs in deployment; do not trust arbitrary forwarded IPs.
@@ -71,6 +72,7 @@ app.use('/api/media', mediaRoutes);
 app.use('/api/submissions', submissionsRoutes);
 app.use('/api/newsletter', newsletterRoutes);
 app.use('/api/aportes', aportesRoutes);
+app.use('/api/admin/spaces', spaceManagementRoutes);
 
 // Rutas de prueba
 app.get('/', (req, res) => {

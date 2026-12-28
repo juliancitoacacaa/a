@@ -3,7 +3,8 @@ const PUBLIC_EVENT_FIELDS = [
   '_id', 'name', 'slug', 'publicPath', 'type', 'eventType', 'partyTypes',
   'ownerTier', 'featured', 'createdAt', 'updatedAt', 'capacity', 'priceRange',
   'pricing', 'plans', 'location', 'media', 'description', 'contactInfo',
-  'preferredContactMethod'
+  'preferredContactMethod', 'espacios.key', 'espacios.name',
+  'espacios.catalogType', 'espacios.description'
 ];
 const PUBLIC_EVENT_SELECT = PUBLIC_EVENT_FIELDS.join(' ');
 const PUBLIC_EVENT_PROJECTION = Object.fromEntries(PUBLIC_EVENT_FIELDS.map(field => [field, 1]));

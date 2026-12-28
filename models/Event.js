@@ -1,5 +1,35 @@
 const mongoose = require('mongoose');
 const { getPublicPathFields } = require('../utils/eventPublicPath');
+const { SPACE_CATALOG } = require('../constants/spaceCatalog');
+
+const spaceEvidenceSchema = new mongoose.Schema({
+  source: { type: String, enum: ['description', 'photo', 'video', 'event-data', 'web'], required: true },
+  detail: { type: String, trim: true, maxlength: 500 },
+  url: { type: String, trim: true }
+}, { _id: false });
+
+const eventSpaceSchema = new mongoose.Schema({
+  key: { type: String, required: true, trim: true, maxlength: 80 },
+  name: { type: String, required: true, trim: true, maxlength: 80 },
+  catalogType: { type: String, enum: [...SPACE_CATALOG, 'custom'], default: 'custom' },
+  status: { type: String, enum: ['confirmed', 'inferred'], required: true },
+  confidence: { type: Number, min: 0, max: 1, required: true },
+  evidence: { type: [spaceEvidenceSchema], default: [] }
+}, { _id: false });
+
+const spaceProposalSchema = new mongoose.Schema({
+  candidates: {
+    type: [eventSpaceSchema],
+    default: [],
+    validate: [value => value.length <= 10, 'El analisis no puede proponer mas de 10 espacios']
+  },
+  summary: { type: String, trim: true, maxlength: 2000 },
+  warnings: { type: [String], default: [] },
+  analyzedAt: Date,
+  analyzedBy: String,
+  status: { type: String, enum: ['pending', 'approved', 'rejected', 'failed'], default: 'pending' },
+  error: { type: String, maxlength: 1000 }
+}, { _id: false });
 
 const eventSchema = new mongoose.Schema({
   name: {
@@ -106,6 +136,12 @@ const eventSchema = new mongoose.Schema({
     nightHours: String
   },
   partyTypes: [String],
+  espacios: {
+    type: [eventSpaceSchema],
+    default: [],
+    validate: [value => value.length <= 4, 'Un establecimiento puede tener como maximo 4 espacios']
+  },
+  spaceAnalysis: { type: spaceProposalSchema, default: undefined },
   eventType: {
     type: String,
     enum: ['boda', 'cumpleaños', 'cumpleaños-infantil', 'empresarial', 'quinceaños', 'despedida', 'asado', 'reunion', 'otro'],
